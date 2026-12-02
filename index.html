@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3efe5" />
+  <meta name="description" content="書くことを、静かな習慣に。縦書きの小さなメモ帳。" />
+  <title>縦書き帖 — 書くことを、静かな習慣に。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="縦書き帖 ホーム">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">縦書き帖</span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span><span id="save-status">この端末に保存</span></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="メモ一覧">
+        <div class="sidebar-heading">
+          <div>
+            <p class="eyebrow">YOUR NOTEBOOK</p>
+            <h1>書きもの</h1>
+          </div>
+          <button class="icon-button add-button" id="new-note" aria-label="新しいメモ" title="新しいメモ">＋</button>
+        </div>
+        <label class="searchbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="search" type="search" placeholder="メモを探す" autocomplete="off" aria-label="メモを検索" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="list-caption"><span>すべてのメモ</span><span id="note-count">0</span></div>
+        <div id="note-list" class="note-list" role="list"></div>
+        <div id="empty-list" class="empty-list" hidden>
+          <span class="empty-sparkle">✳</span>
+          <p>まだメモはありません。</p>
+          <button class="text-button" id="first-note">最初の一枚を書く →</button>
+        </div>
+        <div id="no-results" class="no-results" hidden>見つかりませんでした。</div>
+        <div class="sidebar-footer"><span class="footer-seal">帖</span><span>あなたの言葉は、あなたの端末だけに。</span></div>
+      </aside>
+
+      <section class="editor-area" aria-label="メモエディター">
+        <div id="welcome" class="welcome-card">
+          <div class="welcome-art" aria-hidden="true"><span class="art-stem"></span><span class="art-leaf leaf-one"></span><span class="art-leaf leaf-two"></span><span class="art-flower">✳</span></div>
+          <p class="eyebrow">A QUIET PLACE FOR YOUR WORDS</p>
+          <h2>書くことを、<br />静かな習慣に。</h2>
+          <p class="welcome-copy">思いついたこと、忘れたくないこと。<br />一枚の便箋に、そっと書き留めて。</p>
+          <button class="primary-button" id="welcome-new"><span>＋</span> 新しいメモを書く</button>
+          <p class="privacy-note"><span class="lock-icon">⌑</span> メモはこの端末の中だけに保存されます</p>
+        </div>
+
+        <article id="editor" class="editor" hidden>
+          <div class="editor-topline">
+            <div class="editor-breadcrumb"><span class="crumb-mark">帖</span><span>書きもの</span><span class="crumb-slash">/</span><span id="editor-date">新しいメモ</span></div>
+            <div class="editor-actions">
+              <span id="saved-indicator" class="saved-indicator"><span class="status-dot"></span>保存済み</span>
+              <button id="delete-note" class="icon-button subtle-danger" aria-label="メモを削除" title="メモを削除">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 3v7m4-7v7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="paper-wrap">
+            <div class="paper">
+              <div class="paper-meta"><span id="paper-date"></span><span class="paper-stamp">縦書き帖</span></div>
+              <input id="title" class="title-input" type="text" placeholder="題名をつける" aria-label="メモの題名" maxlength="80" />
+              <textarea id="content" class="content-input" placeholder="ここから、あなたの言葉を。" aria-label="メモの本文" spellcheck="false"></textarea>
+              <div class="paper-bottom"><span id="char-count">0 文字</span><span class="paper-bottom-flower">❋</span></div>
+            </div>
+          </div>
+          <div class="editor-bottomline">
+            <span class="editor-hint">ひと息ついて、思うままに。</span>
+            <div class="writing-tools">
+              <span class="tool-label">書字方向</span>
+              <div class="direction-switch" role="group" aria-label="書字方向">
+                <button class="direction-button active" data-direction="vertical" aria-pressed="true" title="縦書き">縦</button>
+                <button class="direction-button" data-direction="horizontal" aria-pressed="false" title="横書き">横</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="mobile-footer"><span class="footer-seal">帖</span><span>あなたの言葉は、あなたの端末だけに。</span></footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
